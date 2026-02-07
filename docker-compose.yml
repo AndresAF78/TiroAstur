@@ -1,0 +1,29 @@
+services:
+
+  frontend:
+    build: ./frontend
+    container_name: prueba-despliegue-front
+    restart: always
+    ports:
+      - 80:3000
+
+  backend:
+    build: ./backend
+    container_name: prueba-despliegue-back
+    restart: always
+    ports:
+      - 8000:80
+
+  db:
+    image: mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: laravel_tiroastur
+
+  phpmyadmin:
+    image: phpmyadmin
+    restart: always
+    ports:
+      - 8080:80
+    environment:
+      - PMA_HOST=db
